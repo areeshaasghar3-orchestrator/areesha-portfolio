@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Areesha Asghar - Geospatial Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F4EE;
+    --ink: #1A1814;
+    --forest: #1D4D35;
+    --forest-light: #2E7D52;
+    --forest-pale: #E8F2EC;
+    --sand: #D9C9A8;
+    --muted: #6B6760;
+    --border: rgba(26,24,20,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  a { color: var(--forest-light); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247,244,238,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 60px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 6rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--forest-light);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--forest);
+    color: #fff;
+    padding: 0.75rem 1.75rem;
+    border-radius: 2px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: background 0.2s;
+  }
+  .hero-cta:hover { background: var(--forest-light); text-decoration: none; }
+
+  .hero-right {
+    background: var(--forest);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-stat {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 1rem;
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: #fff;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .hero-stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero-bg-text {
+    position: absolute; top: 2rem; left: 3rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    color: rgba(255,255,255,0.04);
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 6rem; }
+  section:nth-child(even) { background: #fff; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--forest-light);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 1.25rem; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .keyword {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .award-card {
+    background: var(--forest-pale);
+    border-left: 3px solid var(--forest);
+    padding: 1.25rem 1.5rem;
+    margin-top: 1rem;
+  }
+  .award-card p { font-size: 0.9rem; color: var(--forest); font-weight: 500; margin-bottom: 0.25rem; }
+  .award-card span { font-size: 0.8rem; color: var(--muted); }
+
+  /* EXPERIENCE */
+  .exp-timeline { max-width: 780px; }
+  .exp-item { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; margin-bottom: 3.5rem; padding-bottom: 3.5rem; border-bottom: 1px solid var(--border); }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .exp-date { font-size: 0.82rem; color: var(--muted); font-weight: 500; padding-top: 0.2rem; line-height: 1.5; }
+  .exp-org { font-size: 0.78rem; color: var(--forest-light); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; margin-top: 0.25rem; }
+  .exp-role { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .exp-desc { font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.75; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .exp-tag { font-size: 0.72rem; background: var(--forest-pale); color: var(--forest); padding: 0.25rem 0.65rem; border-radius: 2px; font-weight: 500; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .skill-group h3 { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--forest-light); font-weight: 500; margin-bottom: 1rem; }
+  .skill-list { list-style: none; }
+  .skill-list li { font-size: 0.9rem; color: var(--muted); padding: 0.4rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
+  .skill-list li::before { content: ''; display: block; width: 4px; height: 4px; background: var(--forest); border-radius: 50%; flex-shrink: 0; }
+
+  /* PUBLICATIONS */
+  .pub-list { max-width: 780px; }
+  .pub-item { padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+  .pub-item:last-child { border-bottom: none; }
+  .pub-type { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--forest-light); font-weight: 500; margin-bottom: 0.5rem; }
+  .pub-title { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.25rem; }
+  .pub-meta { font-size: 0.82rem; color: var(--muted); }
+
+  /* SERVICES (Fiverr) */
+  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .service-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { border-color: var(--forest); box-shadow: 0 4px 20px rgba(29,77,53,0.08); }
+  .service-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.75rem; }
+  .service-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.7; }
+  .service-price { font-size: 0.82rem; font-weight: 500; color: var(--forest); }
+
+  /* CONTACT */
+  .contact-inner { max-width: 620px; }
+  .contact-inner p { color: var(--muted); margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--border); font-size: 0.9rem; color: var(--ink); transition: border-color 0.2s; }
+  .contact-link:hover { border-color: var(--forest); text-decoration: none; }
+  .contact-link-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 500; width: 80px; }
+
+  /* FOOTER */
+  footer { background: var(--ink); color: rgba(255,255,255,0.4); padding: 2rem 6rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+  footer span { color: rgba(255,255,255,0.7); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 4rem 2rem; }
+    section { padding: 4rem 2rem; }
+    .about-grid, .skills-grid, .services-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 2rem; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Areesha Asghar</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#publications">Publications</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0;">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Geospatial Data Analyst · Remote Sensing · ML</p>
+    <h1 class="hero-name">Areesha<br>Asghar</h1>
+    <p class="hero-tagline">8+ years turning satellite data into decisions - from FAO flood assessments to deep learning woodland inventories across Ireland.</p>
+    <a href="#services" class="hero-cta">View services →</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-text">GIS</div>
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <div class="hero-stat-num">8+</div>
+        <div class="hero-stat-label">Years experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">500+</div>
+        <div class="hero-stat-label">Maps produced</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">10+</div>
+        <div class="hero-stat-label">Projects delivered</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Countries covered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">Who I am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a geospatial data analyst with a Master's in Remote Sensing & GIS and over 8 years of hands-on experience across Pakistan and Ireland. My work sits at the intersection of earth observation, machine learning, and environmental research.</p>
+      <p>At FAO Pakistan, I led geospatial analysis across 10+ national projects - crop monitoring, flood impact assessment, land cover mapping, and smog analysis - processing data from Sentinel-1 SAR, Sentinel-2, MODIS, and UNOSAT. I produced 500+ maps and delivered training workshops nationally and internationally.</p>
+      <p>At Teagasc Ireland, I developed a deep learning pipeline (CNN-based) to digitise 1800s historical maps and build a national Ancient Woodlands Inventory - combining historical cartography with modern satellite imagery for conservation planning.</p>
+      <div class="keywords">
+        <span class="keyword">SAR Analysis</span>
+        <span class="keyword">Google Earth Engine</span>
+        <span class="keyword">Deep Learning</span>
+        <span class="keyword">ArcGIS Pro</span>
+        <span class="keyword">QGIS</span>
+        <span class="keyword">Python</span>
+        <span class="keyword">Sentinel-1/2</span>
+        <span class="keyword">Land Cover Mapping</span>
+        <span class="keyword">Flood Monitoring</span>
+        <span class="keyword">Agricultural GIS</span>
+      </div>
+    </div>
+    <div>
+      <div class="award-card">
+        <p>🏆 FAO Employee Recognition Award 2022</p>
+        <span>Selected as one of 100 "Young" recipients globally by the Director-General of FAO for best performance</span>
+      </div>
+      <div class="award-card" style="margin-top:1rem;">
+        <p>📍 Currently: PhD Candidate</p>
+        <span>Agricultural Systems - Teagasc & University College Dublin (Walsh Scholar, 2026–2029). Research focus: winter cover crop characterisation using SAR imagery.</span>
+      </div>
+      <div class="award-card" style="margin-top:1rem;">
+        <p>🎓 MSc Remote Sensing & GIS - NUST</p>
+        <span>National University of Science and Technology, Islamabad. CGPA 3.5</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:#fff;">
+  <p class="section-label">Career</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">May 2026 – Present</div>
+        <div class="exp-org">Teagasc / UCD</div>
+      </div>
+      <div>
+        <div class="exp-role">PhD Researcher - Agricultural Systems</div>
+        <p class="exp-desc">Walsh Scholar researching winter cover crop performance characterisation using Synthetic Aperture Radar (SAR) imagery as part of the TillageCare project.</p>
+        <div class="exp-tags"><span class="exp-tag">SAR</span><span class="exp-tag">Sentinel-1</span><span class="exp-tag">Cover Crops</span><span class="exp-tag">Agricultural Systems</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Jun 2024 – May 2026</div>
+        <div class="exp-org">Teagasc, Dublin</div>
+      </div>
+      <div>
+        <div class="exp-role">Geospatial Data Analyst</div>
+        <p class="exp-desc">Developed CNN-based deep learning pipeline to digitise 1800s historical maps and establish Ireland's national Ancient Woodlands Inventory. Collaborated with Maynooth University, DkIT, and the Woodland Trust.</p>
+        <div class="exp-tags"><span class="exp-tag">CNN</span><span class="exp-tag">Deep Learning</span><span class="exp-tag">Historical Maps</span><span class="exp-tag">ArcGIS Pro</span><span class="exp-tag">Python</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Oct 2018 – May 2024</div>
+        <div class="exp-org">FAO, Islamabad</div>
+      </div>
+      <div>
+        <div class="exp-role">GIS Assistant</div>
+        <p class="exp-desc">Led geospatial analysis across 10+ national projects including Pakistan 2022 flood impact assessment using Sentinel-1 SAR, national crop type mapping, smog analysis, land cover mapping across four provinces, and agroecological zones mapping. Produced 500+ maps and trained government staff nationally.</p>
+        <div class="exp-tags"><span class="exp-tag">Sentinel-1 SAR</span><span class="exp-tag">GEE</span><span class="exp-tag">MODIS</span><span class="exp-tag">Flood Mapping</span><span class="exp-tag">Crop Monitoring</span><span class="exp-tag">QGIS</span></div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Apr – Sep 2018</div>
+        <div class="exp-org">MEPCO / USAID, Punjab</div>
+      </div>
+      <div>
+        <div class="exp-role">GIS Analyst</div>
+        <p class="exp-desc">Technical support for electrical distribution mapping across Punjab Province - GPS data conversion, system validation, and training field surveyors.</p>
+        <div class="exp-tags"><span class="exp-tag">ArcMap</span><span class="exp-tag">GPS</span><span class="exp-tag">Cartography</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Technical</p>
+  <h2 class="section-title">Skills & tools</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3>GIS Platforms</h3>
+      <ul class="skill-list">
+        <li>ArcGIS Pro (Desktop & Web)</li>
+        <li>QGIS</li>
+        <li>Google Earth Engine</li>
+        <li>Collect Earth / OpenForis</li>
+        <li>ENVI, eCognition</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Remote Sensing</h3>
+      <ul class="skill-list">
+        <li>SAR Analysis (Sentinel-1)</li>
+        <li>Optical Imagery (Sentinel-2, MODIS)</li>
+        <li>Flood & crop mapping</li>
+        <li>Change detection</li>
+        <li>Land cover classification</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Programming & ML</h3>
+      <ul class="skill-list">
+        <li>Python (PyTorch, rasterio)</li>
+        <li>R / RStudio</li>
+        <li>Deep Learning (CNN, FPN)</li>
+        <li>Random Forest</li>
+        <li>Semantic segmentation</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Data Collection</h3>
+      <ul class="skill-list">
+        <li>GPS field surveys</li>
+        <li>Kobo Toolbox</li>
+        <li>Spatial database management</li>
+        <li>WEAP modelling</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Writing & Communication</h3>
+      <ul class="skill-list">
+        <li>Technical & scientific writing</li>
+        <li>FAO-standard reporting</li>
+        <li>Stakeholder presentations</li>
+        <li>Workshop facilitation</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Certifications</h3>
+      <ul class="skill-list">
+        <li>ESRI - Geodatabase Topology</li>
+        <li>ESRI - Lidar in ArcGIS</li>
+        <li>ESRI - Regression Analysis</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications" style="background:#fff;">
+  <p class="section-label">Research</p>
+  <h2 class="section-title">Publications</h2>
+  <div class="pub-list">
+    <div class="pub-item">
+      <div class="pub-type">Under preparation</div>
+      <p class="pub-title">Deep Learning-Based Multiclass Semantic Segmentation of Ancient Woodlands Ireland Types from Historical Maps</p>
+      <p class="pub-meta">Areesha Asghar, Jesko Zimmermann, Stuart Green - Teagasc</p>
+    </div>
+    <div class="pub-item">
+      <div class="pub-type">FAO Report · 2022</div>
+      <p class="pub-title">A rapid geospatial flood impact assessment in Pakistan, 2022</p>
+      <p class="pub-meta">Mushtaq F., Ali M., Ghosh A., Jalal R., Asghar A. et al. - FAO Rome. doi:10.4060/cc2873en</p>
+    </div>
+    <div class="pub-item">
+      <div class="pub-type">FAO Report · 2021</div>
+      <p class="pub-title">Land cover mapping for Punjab, Sindh, Khyber Pakhtunkhwa and Balochistan provinces</p>
+      <p class="pub-meta">Federica C., Gianluca F., Fatima M., Areesha A., Saddam Q. et al. - FAO</p>
+    </div>
+    <div class="pub-item">
+      <div class="pub-type">FAO Report · 2020</div>
+      <p class="pub-title">Remote sensing for space-time mapping of smog in Punjab (R-SMOG)</p>
+      <p class="pub-meta">FAO, Islamabad</p>
+    </div>
+    <div class="pub-item">
+      <div class="pub-type">Journal Article</div>
+      <p class="pub-title">Analysis of current and future water demands in the Upper Indus Basin under IPCC climate and socio-economic scenarios using a hydro-economic WEAP model</p>
+      <p class="pub-meta">Amin A., Iqbal J., Asghar A., Ribbe L. - Water, 2018, 10, 537–556</p>
+    </div>
+    <div class="pub-item">
+      <div class="pub-type">Journal Article (In Press)</div>
+      <p class="pub-title">Temporal Shoreline Change Modeling using Geoinformatics and Statistical Techniques: A Case Study of Coastal Belt of Pakistan</p>
+      <p class="pub-meta">Asghar A., Amin A., Iqbal J., Khan A. J.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">Available on Fiverr</p>
+  <h2 class="section-title">What I offer</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🛰️</div>
+      <h3>SAR & Satellite Image Analysis</h3>
+      <p>Flood mapping, crop monitoring, change detection, and land cover classification using Sentinel-1 SAR and Sentinel-2 optical imagery. Same methods used in FAO national-scale assessments.</p>
+      <span class="service-price">From $20 · Available on Fiverr</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗺️</div>
+      <h3>GIS Analysis & Professional Mapping</h3>
+      <p>Spatial analysis, multi-layer maps, suitability modelling, and publication-ready cartographic outputs using ArcGIS Pro or QGIS for research, NGO, and consultancy projects.</p>
+      <span class="service-price">From $15 · Available on Fiverr</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✍️</div>
+      <h3>Technical & Scientific Writing</h3>
+      <p>Research reports, journal paper sections, project proposals, and environmental assessments written to publication standard. Specialisms: remote sensing, GIS, agricultural systems.</p>
+      <span class="service-price">From $15 · Available on Fiverr</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚙️</div>
+      <h3>AI & Automation Workflows</h3>
+      <p>Custom AI prompt systems, research automation, and multi-step workflows using Make.com, ChatGPT, and Claude - for research teams, NGOs, and agri-tech companies.</p>
+      <span class="service-price">From $20 · Available on Fiverr</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:#fff;">
+  <p class="section-label">Get in touch</p>
+  <h2 class="section-title">Let's work together</h2>
+  <div class="contact-inner">
+    <p>I'm available for freelance GIS analysis, remote sensing projects, technical writing, and AI workflow consulting. Based in Dublin, working globally.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:aresha.spsc@gmail.com">
+        <span class="contact-link-label">Email</span>
+        aresha.spsc@gmail.com
+      </a>
+      <a class="contact-link" href="https://www.fiverr.com/users/areesha_asghar1/" target="_blank">
+        <span class="contact-link-label">Fiverr</span>
+        Hire me on Fiverr →
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/areesha-asghar/" target="_blank">
+        <span class="contact-link-label">LinkedIn</span>
+        Connect on LinkedIn →
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Areesha Asghar</span>
+  <span style="color:rgba(255,255,255,0.3);">Geospatial Data Analyst · Dublin, Ireland</span>
+</footer>
+
+</body>
+</html>
